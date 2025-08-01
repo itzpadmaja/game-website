@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Club</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://wallpapers.com/images/hd/navy-blue-fluid-painting-d0x1q0mcxqzzzanx.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #f1f1f1;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px 20px;
+      background-color: rgba(0, 0, 0, 0.7);
+      border-radius: 15px;
+      margin-top: 60px;
+    }
+
+    .title {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px #00f7ff;
+      color: #00d5ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #00d5ff; }
+      to { text-shadow: 0 0 20px #00f7ff; }
+    }
+
+    .post {
+      background-color: rgba(30, 30, 40, 0.9);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-right: 15px;
+      object-fit: cover;
+      border: 2px solid #00bfff;
+    }
+
+    .username {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #e0ffff;
+    }
+
+    .tag {
+      font-size: 0.9rem;
+      color: #90eeff;
+      margin-left: 8px;
+    }
+
+    .content {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .reactions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .reaction-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .reaction-btn.liked,
+    .reaction-btn.disliked {
+      color: #00ffff;
+    }
+
+    .response-input {
+      margin-top: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      resize: none;
+      font-size: 1rem;
+    }
+
+    .submit-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #00bfff;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #0099cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">🌟 Previous Community Club</div>
+
+    <!-- Posts -->
+    <div class="post">
+      <div class="post-header">
+        <img src="https://i.imgur.com/ntqYLGl.png" alt="Avatar" class="avatar">
+        <span class="username">Kiryuu</span>
+        <span class="tag">@EldenRing</span>
+      </div>
+      <div class="content">Man, I finally beat Malenia after 67 tries. I swear I was shaking when her 2nd phase started. What a ride!</div>
+      <div class="reactions">
+        <button class="reaction-btn like">❤️ 1.2k</button>
+        <button class="reaction-btn dislike">👎 45</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-header">
+        <img src="https://i.imgur.com/pgp64C5.png" alt="Avatar" class="avatar">
+        <span class="username">ZoroSenpai</span>
+        <span class="tag">@Sekiro</span>
+      </div>
+      <div class="content">Nothing beats parrying Genichiro's final form while having 2% HP. Games like these make you feel truly alive.</div>
+      <div class="reactions">
+        <button class="reaction-btn like">❤️ 893</button>
+        <button class="reaction-btn dislike">👎 13</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-header">
+        <img src="https://i.imgur.com/YFByFyj.png" alt="Avatar" class="avatar">
+        <span class="username">PixelNova</span>
+        <span class="tag">@GenshinImpact</span>
+      </div>
+      <div class="content">Pulled Zhongli and lost 90 wishes. My soul is crushed, wallet too.</div>
+      <div class="reactions">
+        <button class="reaction-btn like">❤️ 1.1k</button>
+        <button class="reaction-btn dislike">👎 28</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-header">
+        <img src="https://i.imgur.com/E6fjEyF.png" alt="Avatar" class="avatar">
+        <span class="username">GhostTanjiro</span>
+        <span class="tag">@FF7Remake</span>
+      </div>
+      <div class="content">Why did no one warn me this game would destroy my emotions? Aerith, you deserved better.</div>
+      <div class="reactions">
+        <button class="reaction-btn like">❤️ 754</button>
+        <button class="reaction-btn dislike">👎 12</button>
+      </div>
+    </div>
+
+    <!-- Add Your Response -->
+    <div class="response-input">
+      <h3>💬 Share your experience:</h3>
+      <textarea rows="4" placeholder="Type your thoughts..."></textarea>
+      <button class="submit-btn">Post</button>
+    </div>
+  </div>
+
+  <script>
+    const likeButtons = document.querySelectorAll('.like');
+    const dislikeButtons = document.querySelectorAll('.dislike');
+
+    likeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!btn.classList.contains('liked')) {
+          btn.classList.add('liked');
+        }
+      });
+    });
+
+    dislikeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!btn.classList.contains('disliked')) {
+          btn.classList.add('disliked');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

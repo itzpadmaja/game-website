@@ -1,0 +1,285 @@
+/* Reset and Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #121212;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Header / Navbar */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #1c1c1c;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+  }
+  .logo {
+    font-size: 1.8rem;
+    color: #0ff;
+    font-weight: bold;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+  }
+  nav ul li {
+    margin-left: 25px;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+  }
+  nav ul li a:hover {
+    color: #0ff;
+  }
+  .login-btn {
+    background-color: #0ff;
+    border: none;
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+  .login-btn:hover {
+    background-color: #00cccc;
+  }
+  
+  /* Hero Section */
+  .hero {
+    padding-top: 120px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+  }
+  .glow span {
+    color: #0ff;
+    text-shadow:
+      0 0 5px #0ff,
+      0 0 10px #0ff,
+      0 0 20px #00f0f0,
+      0 0 40px #00c0c0;
+    animation: glowPulse 2s infinite ease-in-out;
+  }
+  @keyframes glowPulse {
+    0%, 100% {
+      text-shadow:
+        0 0 5px #0ff,
+        0 0 10px #0ff,
+        0 0 20px #00f0f0,
+        0 0 40px #00c0c0;
+    }
+    50% {
+      text-shadow:
+        0 0 10px #0ff,
+        0 0 20px #00ffff,
+        0 0 30px #00e0e0,
+        0 0 60px #00b0b0;
+    }
+  }
+/* Hero Section */
+.hero {
+    padding-top: 120px;
+    text-align: center;
+  
+    /* center flex children */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+ video {
+  width: 500px;             /* Smaller width */
+  height: auto;             /* Maintain aspect ratio */
+  border-radius: 20px;      /* Rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Optional: shadow */
+  display: block;           /* Allows centering with margin */
+  margin: 10px auto;        /* Center horizontally and add spacing */
+}
+
+/* Optional: Make video responsive on smaller screens */
+@media (max-width: 600px) {
+  video {
+    width: 90%;
+  }
+}
+
+.store-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px 10px;
+  background-color: #111;
+  position: relative;
+}
+
+.game-carousel-wrapper {
+  overflow-x: auto;
+  width: 80vw;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.game-carousel-wrapper::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+.game-carousel {
+  display: flex;
+  gap: 20px;
+  padding: 10px 0;
+  min-width: max-content;
+  transition: transform 0.3s ease;
+}
+
+.game-card {
+  flex: 0 0 auto;
+  width: 300px;
+  height: 250px;
+  background-color: #1f1f1f;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+.game-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.game-card p {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 14px;
+  color: #eee;
+  font-weight: 500;
+  text-align: left;
+}
+
+.game-card:hover {
+  transform: scale(1.05);
+}
+
+.scroll-btn {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  font-size: 30px;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 2;
+  height: 100%;
+}
+
+.scroll-btn.left {
+  margin-right: 5px;
+}
+
+.scroll-btn.right {
+  margin-left: 5px;
+}
+
+.glow-title {
+  color: #fff;
+  font-size: 2rem;
+  margin: 20px 10px;
+  text-shadow: 0 0 5px #00f7ff, 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+}
+
+.site-footer {
+  background-color: #1a1a1a;
+  color: white;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-left, .footer-center, .footer-right {
+  flex: 1;
+  min-width: 250px;
+  margin: 10px;
+}
+
+.footer-left h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #00adee;
+}
+
+.footer-center h4,
+.footer-right h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #00adee;
+}
+
+.footer-center ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-center ul li {
+  margin-bottom: 8px;
+}
+
+.footer-center ul li a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-center ul li a:hover {
+  color: #00adee;
+}
+
+.social-icons a {
+  margin-right: 12px;
+  display: inline-block;
+}
+
+.social-icons img {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s ease;
+  filter: brightness(0) invert(1); /* makes icons white-ish */
+}
+
+.social-icons a:hover img {
+  transform: scale(1.2);
+  filter: brightness(0) saturate(100%) sepia(100%) hue-rotate(180deg); /* gives a blue glow effect */
+}

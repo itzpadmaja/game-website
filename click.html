@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Details</title>
+  <link rel="stylesheet" href="game.css" />
+  <style>
+    body { background: #0a0a0a; color: white; font-family: Arial, sans-serif; }
+    .container {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+    .buy-btn {
+      padding: 10px 20px;
+      background: #00ff99;
+      border: none;
+      border-radius: 8px;
+      margin-top: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .comments {
+      margin-top: 2rem;
+    }
+    .comment-box {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+    .comment-list {
+      list-style: none;
+      padding: 0;
+    }
+    .comment-list li {
+      background: #111;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+    .info {
+      margin: 1rem 0;
+    }
+    .info h3 {
+      margin-bottom: 0.5rem;
+      color: #00ffff;
+    }
+    .info pre {
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="game-title" class="glow"></h1>
+  <p id="game-desc"></p>
+  <div class="info">
+    <h3>Genre:</h3>
+    <p id="game-genre"></p>
+  </div>
+
+  <iframe id="game-trailer" src="" frameborder="0" allowfullscreen></iframe>
+  <br/>
+  <button class="buy-btn">Buy Now</button>
+
+  <div class="info">
+    <h3>System Requirements (Minimum):</h3>
+    <pre id="min-req"></pre>
+    <h3>System Requirements (Recommended):</h3>
+    <pre id="max-req"></pre>
+  </div>
+
+  <div class="comments">
+    <h2 class="glow-title">Comments</h2>
+    <textarea class="comment-box" id="commentInput" placeholder="Write your comment..."></textarea>
+    <button class="buy-btn" onclick="addComment()">Add Comment</button>
+    <ul id="commentList" class="comment-list"></ul>
+  </div>
+</div>
+
+<script>
+ const gameData = {
+  eldenring: {
+    title: "Elden Ring",
+    desc: "Venture into the vast open world of the Lands Between, filled with peril, dungeons, bosses, and lore-rich secrets.",
+    genre: "Action RPG, Open World, Souls-like",
+    trailer: "https://www.youtube.com/embed/E3Huy2cdih0",
+    min: `OS: Windows 10\nProcessor: Intel Core i5-8400\nMemory: 12 GB RAM\nGraphics: GTX 1060 3GB`,
+    max: `OS: Windows 11\nProcessor: Intel Core i7-8700K\nMemory: 16 GB RAM\nGraphics: GTX 1070 8GB`,
+       
+
+    
+  },
+  sekiro: {
+    title: "Sekiro: Shadows Die Twice",
+    desc: "A stealth-based samurai action game that demands precision, patience, and skill.",
+    genre: "Action-Adventure, Souls-like, Stealth",
+    trailer: "https://www.youtube.com/embed/rXMX4YDz4oM",
+    min: `OS: Windows 7/8/10\nProcessor: Intel Core i3-2100\nMemory: 4 GB RAM\nGraphics: GTX 760`,
+    max: `OS: Windows 10\nProcessor: Intel Core i5-2500K\nMemory: 8 GB RAM\nGraphics: GTX 970`,
+     price: "₹Price",
+  },
+  hollowknight: {
+    title: "Hollow Knight",
+    desc: "Explore the haunting world of Hallownest in this award-winning 2D Metroidvania.",
+    genre: "Indie, Metroidvania, Platformer",
+    trailer: "https://www.youtube.com/embed/UAO2urG23S4",
+    min: `OS: Windows 7\nProcessor: Intel Core 2 Duo E5200\nMemory: 4 GB RAM\nGraphics: 9800GTX+`,
+    max: `OS: Windows 10\nProcessor: Intel Core i5\nMemory: 8 GB RAM\nGraphics: GTX 560`
+  },
+  darksouls: {
+    title: "Dark Souls Remastered",
+    desc: "A challenging dark fantasy RPG that rewards skill and perseverance.",
+    genre: "Action RPG, Souls-like",
+    trailer: "https://www.youtube.com/embed/93LFz_j5fQA",
+    min: `OS: Windows 7 SP1\nProcessor: AMD A8-3870 3.6GHz\nMemory: 8 GB RAM\nGraphics: GTX 460 or Radeon HD 6870`,
+    max: `OS: Windows 10\nProcessor: Intel Core i5-4570\nMemory: 8 GB RAM\nGraphics: GTX 660 or Radeon HD 7870`
+  },
+  bloodborne: {
+    title: "Bloodborne",
+    desc: "A gothic action horror RPG. Note: Available officially on PS4, trailer shown is from reveal.",
+    genre: "Action RPG, Horror, Gothic",
+    trailer: "https://www.youtube.com/embed/G203e1HhixY",
+    min: `PlayStation 4 only`,
+    max: `PlayStation 4 or PlayStation Plus (for streaming on PC)`
+  },
+  callofduty: {
+    title: "Call of Duty: Modern Warfare II",
+    desc: "Fast-paced, cinematic shooter with campaign and competitive multiplayer.",
+    genre: "FPS, Shooter, Military",
+    trailer: "https://www.youtube.com/embed/r72GP1PIZa0",
+    min: `OS: Windows 10\nProcessor: Intel Core i3-6100\nMemory: 8 GB RAM\nGraphics: GTX 960`,
+    max: `OS: Windows 10/11\nProcessor: Intel Core i7-8700K\nMemory: 16 GB RAM\nGraphics: RTX 3060`
+  },
+  valorant: {
+    title: "Valorant",
+    desc: "A 5v5 tactical shooter that blends precise gunplay with unique hero abilities.",
+    genre: "FPS, Hero Shooter, Competitive",
+    trailer: "https://www.youtube.com/embed/e_E9W2vsRbQ",
+    min: `OS: Windows 7/8/10\nProcessor: Intel Core 2 Duo E8400\nMemory: 4 GB RAM\nGraphics: Intel HD 3000`,
+    max: `OS: Windows 10\nProcessor: Intel i3-4150\nMemory: 8 GB RAM\nGraphics: GTX 1050 Ti`
+  },
+  csgo: {
+    title: "Counter-Strike: Global Offensive",
+    desc: "Tactical competitive FPS where every second counts.",
+    genre: "FPS, Tactical, Esports",
+    trailer: "https://www.youtube.com/embed/edYCtaNueQY",
+    min: `OS: Windows 7\nProcessor: Intel Core 2 Duo E6600\nMemory: 2 GB RAM\nGraphics: GPU with 256 MB VRAM`,
+    max: `OS: Windows 10\nProcessor: Intel i5 series\nMemory: 8 GB RAM\nGraphics: GTX 1050 or better`
+  },
+  apex: {
+    title: "Apex Legends",
+    desc: "Squad-based battle royale with unique heroes and high-mobility gunplay.",
+    genre: "Battle Royale, Hero Shooter",
+    trailer: "https://www.youtube.com/embed/innmNewjkuk",
+    min: `OS: Windows 7\nProcessor: Intel Core i3-6300\nMemory: 6 GB RAM\nGraphics: GTX 640`,
+    max: `OS: Windows 10\nProcessor: Intel i5 3570K\nMemory: 8 GB RAM\nGraphics: GTX 970`
+  },
+  fortnite: {
+    title: "Fortnite",
+    desc: "Build and battle to survive in the world’s most popular battle royale.",
+    genre: "Battle Royale, Online Multiplayer",
+    trailer: "https://www.youtube.com/embed/2gUtfBmw86Y",
+    min: `OS: Windows 7/8/10\nProcessor: Core i3-3225\nMemory: 4 GB RAM\nGraphics: Intel HD 4000`,
+    max: `OS: Windows 10\nProcessor: Core i5\nMemory: 8 GB RAM\nGraphics: GTX 960 or better`
+  },
+  gta5: {
+    title: "Grand Theft Auto V",
+    desc: "An open-world crime simulator full of chaos, heists, and Los Santos madness.",
+    genre: "Open World, Action, Adventure",
+    trailer: "https://www.youtube.com/embed/QkkoHAzjnUs",
+    min: `OS: Windows 7\nProcessor: Intel Core 2 Quad Q6600\nMemory: 4 GB RAM\nGraphics: NVIDIA 9800 GT`,
+    max: `OS: Windows 10\nProcessor: Intel Core i5 3470\nMemory: 8 GB RAM\nGraphics: GTX 660 2GB`
+  },
+  witcher3: {
+    title: "The Witcher 3: Wild Hunt",
+    desc: "Become Geralt, a monster hunter navigating war, love, and a magical world.",
+    genre: "Open World, RPG, Fantasy",
+    trailer: "https://www.youtube.com/embed/c0i88t0Kacs",
+    min: `OS: Windows 7\nProcessor: Intel Core i5-2500K\nMemory: 6 GB RAM\nGraphics: GTX 660`,
+    max: `OS: Windows 10\nProcessor: Intel Core i7-3770\nMemory: 8 GB RAM\nGraphics: GTX 770`
+  },
+  cyberpunk: {
+    title: "Cyberpunk 2077",
+    desc: "Explore a dystopian future as V, a mercenary in Night City.",
+    genre: "RPG, Open World, Sci-Fi",
+    trailer: "https://www.youtube.com/embed/8X2kIfS6fb8",
+    min: `OS: Windows 10\nProcessor: Intel Core i5-3570K\nMemory: 8 GB RAM\nGraphics: GTX 780`,
+    max: `OS: Windows 10\nProcessor: Intel Core i7-4790\nMemory: 12 GB RAM\nGraphics: GTX 1060 6GB`
+  },
+  reddead: {
+    title: "Red Dead Redemption 2",
+    desc: "Arthur Morgan and the Van der Linde gang’s struggle to survive the dying days of the Wild West.",
+    genre: "Open World, Western, Story Rich",
+    trailer: "https://www.youtube.com/embed/eaW0tYpxyp0",
+    min: `OS: Windows 7\nProcessor: Intel Core i5-2500K\nMemory: 8 GB RAM\nGraphics: GTX 770 2GB`,
+    max: `OS: Windows 10\nProcessor: Intel i7-4770K\nMemory: 12 GB RAM\nGraphics: GTX 1060 6GB`
+  },
+  assassinscreed: {
+    title: "Assassin’s Creed: Valhalla",
+    desc: "Become Eivor, a Viking warrior, and raid across England’s dark ages.",
+    genre: "Action RPG, Open World, Stealth",
+    trailer: "https://www.youtube.com/embed/sYC9qW3tFfk",
+    min: `OS: Windows 10\nProcessor: Ryzen 3 1200\nMemory: 8 GB RAM\nGraphics: GTX 960`,
+    max: `OS: Windows 10\nProcessor: Ryzen 7 1700X\nMemory: 16 GB RAM\nGraphics: GTX 1080`
+  },
+  residentevil: {
+    title: "Resident Evil Village",
+    desc: "Face terrifying creatures and uncover dark secrets in this horror-action hybrid.",
+    genre: "Survival Horror, FPS",
+    trailer: "https://www.youtube.com/embed/dRpXEc-EJbQ",
+    min: `OS: Windows 10\nProcessor: Intel Core i5-7500\nMemory: 8 GB RAM\nGraphics: GTX 1050 Ti`,
+    max: `OS: Windows 10\nProcessor: Intel Core i7-8700\nMemory: 16 GB RAM\nGraphics: GTX 1070`
+  },
+  outlast: {
+    title: "Outlast",
+    desc: "Investigate a deranged asylum as a journalist armed with only a camcorder.",
+    genre: "Horror, First-Person, Stealth",
+    trailer: "https://www.youtube.com/embed/1t3cBTb_4vo",
+    min: `OS: Windows XP\nProcessor: Dual Core 2.2GHz\nMemory: 2 GB RAM\nGraphics: 512MB VRAM`,
+    max: `OS: Windows 10\nProcessor: Intel i5\nMemory: 4 GB RAM\nGraphics: GTX 660 or better`
+  },
+  silenthill: {
+    title: "Silent Hill 2 (Fan Remaster Trailer)",
+    desc: "Psychological horror classic. Trailer is for upcoming remake.",
+    genre: "Survival Horror, Psychological",
+    trailer: "https://www.youtube.com/embed/1WEwF1EF1xw",
+    min: `Classic version: Pentium III, 512 MB RAM\nRemake: TBD`,
+    max: `Remake: TBD (likely GTX 1060, 8GB RAM recommended)`
+  },
+  theevilwithin: {
+    title: "The Evil Within",
+    desc: "Face twisted realities and gruesome enemies in this survival horror experience.",
+    genre: "Survival Horror, Thriller",
+    trailer: "https://www.youtube.com/embed/GIQKmHwSWt0",
+    min: `OS: Windows 7\nProcessor: i7 4-core\nMemory: 4 GB RAM\nGraphics: GTX 460`,
+    max: `OS: Windows 10\nProcessor: Intel i7\nMemory: 8 GB RAM\nGraphics: GTX 670 or better`
+  },
+  amnesia: {
+    title: "Amnesia: The Dark Descent",
+    desc: "A terrifying journey through a desolate castle where shadows hide horrors.Crafted for your fears and to test your patients.",
+    genre: "Horror, Indie, First-Person",
+    trailer: "https://www.youtube.com/embed/u1nY_5-UrY4",
+    min: `OS: Windows XP/Vista/7\nProcessor: 2.0GHz\nMemory: 2 GB RAM\nGraphics: OpenGL 2.0 support`,
+    max: `OS: Windows 10\nProcessor: Intel i5\nMemory: 4 GB RAM\nGraphics: GTX 650`
+  }
+};
+
+
+    // Add more games like GTA 5, Cyberpunk, Outlast, etc. here in same structure
+  
+
+  const params = new URLSearchParams(window.location.search);
+  const gameKey = params.get('game');
+
+  const titleEl = document.getElementById("game-title");
+  const descEl = document.getElementById("game-desc");
+  const genreEl = document.getElementById("game-genre");
+  const trailerEl = document.getElementById("game-trailer");
+  const minReqEl = document.getElementById("min-req");
+  const maxReqEl = document.getElementById("max-req");
+  const commentList = document.getElementById("commentList");
+
+  if (gameData[gameKey]) {
+    const data = gameData[gameKey];
+    titleEl.textContent = data.title;
+    descEl.textContent = data.desc;
+    genreEl.textContent = data.genre;
+    trailerEl.src = data.trailer;
+    minReqEl.textContent = data.min;
+    maxReqEl.textContent = data.max;
+  } else {
+    document.querySelector(".container").innerHTML = "<h2>Game not found.</h2>";
+  }
+
+  function loadComments() {
+    const saved = JSON.parse(localStorage.getItem(gameKey + "-comments"));
+    const comments = saved || [
+      "This game changed my life!",
+      "Absolutely stunning visuals and gameplay.",
+      "Worth every penny.",
+      "Tough but rewarding. Love it!"
+    ];
+    commentList.innerHTML = "";
+    comments.forEach(comment => {
+      const li = document.createElement("li");
+      li.textContent = comment;
+      commentList.appendChild(li);
+    });
+
+    // Save dummy comments once to prevent overwrite
+    if (!saved) {
+      localStorage.setItem(gameKey + "-comments", JSON.stringify(comments));
+    }
+  }
+
+  function addComment() {
+    const input = document.getElementById("commentInput");
+    const text = input.value.trim();
+    if (text) {
+      const comments = JSON.parse(localStorage.getItem(gameKey + "-comments")) || [];
+      comments.push(text);
+      localStorage.setItem(gameKey + "-comments", JSON.stringify(comments));
+      input.value = "";
+      loadComments();
+    }
+  }
+
+  loadComments();
+</script>
+
+</body>
+</html>
